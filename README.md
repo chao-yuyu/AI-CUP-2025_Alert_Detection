@@ -179,6 +179,60 @@ AI-CUP-2025_Alert_Detection/
 
 ---
 
+## 📥 資料集準備
+
+### ⚠️ 重要提醒
+
+由於資料集檔案過大，**未包含在此儲存庫中**。請先下載資料集後再執行程式。
+
+### 下載步驟
+
+1. **下載資料集**
+   
+   點擊以下連結下載完整資料集（約 XXX MB）：
+   
+   🔗 [**下載資料集 (Google Drive)**](https://drive.google.com/file/d/1xNdABqTbEsfo6wmEzeH0gre6NRxkjjho/view?usp=drive_link)
+
+2. **解壓縮檔案**
+   
+   ```bash
+   # 將下載的壓縮檔解壓縮
+   unzip acct_transaction.zip
+   # 或
+   tar -xzvf acct_transaction.tar.gz
+   ```
+
+3. **放置資料檔案**
+   
+   將解壓縮後的資料檔案放置到 `初賽資料/` 目錄：
+   
+   ```
+   初賽資料/
+   ├── acct_transaction.csv       # ⚠️ 主要交易資料（需下載）
+   ├── acct_alert.csv             # 警示帳戶標註
+   └── acct_predict.csv           # 待預測帳戶
+   ```
+
+4. **驗證資料完整性**
+   
+   ```bash
+   # 檢查檔案是否存在
+   ls -lh 初賽資料/acct_transaction.csv
+   
+   # 應顯示檔案大小約 XXX MB
+   ```
+
+### 資料集說明
+
+- **檔案名稱**: `acct_transaction.csv`
+- **檔案大小**: 約 XXX MB
+- **交易筆數**: 數十萬至數百萬筆
+- **時間範圍**: 數個月的交易紀錄
+
+⚠️ **注意**: 由於檔案過大，Git 不建議追蹤此檔案。已在 `.gitignore` 中設定忽略 `初賽資料/acct_transaction.csv`。
+
+---
+
 ## ⚙️ 環境設置
 
 ### 系統需求
@@ -247,11 +301,17 @@ python check_gpu.py
    記憶體: 24.00 GB
 ```
 
+### ⚠️ 下一步
+
+環境設置完成後，請務必前往 **「📥 資料集準備」** 章節下載並設置資料集！
+
 ---
 
 ## 🚀 使用方法
 
 ### 快速開始
+
+⚠️ **執行前請確保已完成「資料集準備」步驟！**
 
 ```bash
 # 執行主程式（使用 GPU）
