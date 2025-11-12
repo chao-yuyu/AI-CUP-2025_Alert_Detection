@@ -1,0 +1,61 @@
+# Requirements for WeirdFlows Implementation
+# E.SUN AI Cup 2025
+
+# Core dependencies
+pandas>=1.5.0
+numpy>=1.23.0
+networkx>=3.0
+scikit-learn>=1.2.0
+
+# Machine Learning Models (推薦 - 支援 GPU 加速)
+xgboost>=2.0.0        # GPU 加速需要 CUDA
+lightgbm>=4.0.0       # GPU 加速需要 OpenCL/CUDA
+catboost>=1.2.0       # GPU 加速需要 CUDA
+
+# PyTorch (用於 GPU 偵測)
+# 請根據您的 CUDA 版本選擇：
+# CUDA 11.8: pip install torch --index-url https://download.pytorch.org/whl/cu118
+# CUDA 12.1: pip install torch --index-url https://download.pytorch.org/whl/cu121
+# CPU only: pip install torch
+torch>=2.0.0
+
+# Visualization (optional)
+matplotlib>=3.5.0
+seaborn>=0.12.0
+plotly>=5.0.0
+
+# For Jupyter notebooks (optional)
+jupyter>=1.0.0
+ipykernel>=6.0.0
+
+# Community Detection (新增 - 用於社群偵測特徵)
+python-louvain>=0.16  # 社群偵測算法
+
+# Utilities (optional)
+tqdm>=4.65.0          # 進度條
+gpustat>=1.0.0        # GPU 監控
+
+# ============================================================
+# GPU 安裝指南
+# ============================================================
+# 
+# 1. CPU 版本（最簡單）：
+#    pip install -r requirements.txt
+#
+# 2. GPU 版本（推薦，需要 NVIDIA GPU）：
+#    
+#    Step 1: 安裝 PyTorch (CUDA 11.8)
+#    pip install torch --index-url https://download.pytorch.org/whl/cu118
+#    
+#    Step 2: 安裝其他套件
+#    pip install pandas numpy networkx scikit-learn
+#    pip install xgboost lightgbm catboost
+#    
+#    Step 3: 驗證 GPU
+#    python -c "import torch; print(torch.cuda.is_available())"
+#
+# 3. LightGBM GPU 版本（進階）：
+#    pip install lightgbm --config-settings=cmake.define.USE_GPU=ON
+#
+# 詳細說明請參考 GPU_TRAINING_GUIDE.md
+# ============================================================
